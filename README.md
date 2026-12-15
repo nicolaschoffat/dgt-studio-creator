@@ -12,7 +12,7 @@ For trainers, instructional designers and training managers who use DGTLMS.
 2. Proposes an outline and waits for your approval.
 3. Writes the module: texts, interactive screens (flip cards, accordions, tabs, steps,
    timelines, before/after images), media, and quizzes with feedback.
-4. Checks the module with the bundled script.
+4. Checks the module against the syntax rules of DGT Studio.
 5. Delivers a `.md` file, or a `.zip` file when there are media.
 
 The module is written in your language.
@@ -35,9 +35,7 @@ Then, in DGT Studio, open **Import** > **AI assistant** and choose the file.
 
 ## What it runs, and your data
 
-- One skill, and one Python script with no dependency
-  (`skills/dgt-studio-creator/scripts/verifier_module.py`). The script reads the module and
-  its media files, reports errors, and writes the `.zip` file you asked for.
+- One skill, made of instructions only: no script, no program, no dependency.
 - No network access, no account, no credentials, no tracking. The plugin sends nothing to
   DGT Concept. Your conversation stays subject to the terms of the assistant you use.
 

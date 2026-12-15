@@ -60,13 +60,27 @@ Spanish.
 
 ## Checking
 
-If you can run code, run the supplied script:
-`python3 scripts/verifier_module.py module.md --en`
-It reports unknown, empty or unclosed blocks, questions without a correct answer and
-missing media. Fix until no error is left.
+Reread the finished `module.md` from top to bottom against this list, and fix until
+nothing is left:
 
-Without code execution, check by yourself: every opened `:::` is closed, no block is
-inside another, every question has its correct answer, every `medias/…` file exists.
+- The file starts with a `# Module title` line.
+- Every opened `:::` block is closed by a line holding only `:::`, and no block is opened
+  inside another.
+- Every block name is one of those in the syntax below; an unknown block would be ignored.
+  The import also accepts `cartes`, `flip_cards`, `frise`, `chiffres`, `accordeon`,
+  `onglets`, `etapes`, `encadre`, `separateur`, `texte-media`, `image-annotee`,
+  `avant-apres`, `question-ouverte` and `jeu-de-role`: do not report them as errors.
+- No block is empty: cards, timelines, figures and checklists have `-` lines; accordions,
+  tabs and steps have `##` or `###` headings; before/after has both images.
+- Every question has its answer: at least two options and one `[x]` for a choice question,
+  a `=` line for true/false, short and numeric answers, at least two pairs for matching or
+  two lines for ordering, a `[[…]]` gap for gap texts. Surveys and free-text questions
+  have no correct answer.
+- Every `medias/…` file exists, under exactly that name, in an accepted format.
+
+If you can run code, also check the mechanical points with it (closed blocks, media files
+present). When the author only asks to check an existing module, list the problems with
+their line numbers first, then offer the corrected file.
 
 ## Delivery
 
@@ -74,8 +88,7 @@ These rules replace those of “Writing rules” about the form of the reply: it
 content of `module.md` that holds nothing but the module's Markdown.
 
 - **With media**: a `.zip` file holding `module.md` at its root and the files in
-  `medias/`. The script creates it:
-  `python3 scripts/verifier_module.py module.md --en --zip my-module.zip`
+  `medias/`, with no other folder around them.
 - **Without media**: the `module.md` file, or the same `.zip`.
 - **If you cannot create files**: give the Markdown in a single code block opened and
   closed by four backticks (````), so that the syntax is copied as is. The author will add
