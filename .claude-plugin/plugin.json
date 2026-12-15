@@ -1,7 +1,7 @@
 {
   "name": "dgt-studio-creator",
   "displayName": "DGT Studio Creator",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Writes a complete e-learning module (interactive screens, quizzes, media) from your topic or your documents, ready to import into DGT Studio, the authoring tool of the DGTLMS platform.",
   "author": {
     "name": "DGT Concept",
@@ -10,6 +10,7 @@
   "homepage": "https://dgtlms.fr/fonctionnalites/ia-dgt-studio-creator/",
   "license": "SEE LICENSE IN LICENSE",
   "keywords": ["e-learning", "training", "lms", "dgtlms", "dgt-studio", "quiz", "instructional-design", "formation"],
+  "icon": "./logo.png",
   "supportUrl": "https://dgt-concept.com/contact/",
   "privacyPolicyUrl": "https://dgtlms.fr/politique-de-confidentialite/"
 }

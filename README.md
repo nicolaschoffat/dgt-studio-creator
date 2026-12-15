@@ -1,3 +1,5 @@
+![DGT Studio Creator logo](./logo.png)
+
 # DGT Studio Creator
 
 Describe a training topic, or supply your documents, and get a complete e-learning module
