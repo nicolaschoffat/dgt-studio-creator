@@ -69,9 +69,16 @@ nothing is left:
 - Every block name is one of those in the syntax below; an unknown block would be ignored.
   The import also accepts `cartes`, `flip_cards`, `frise`, `chiffres`, `accordeon`,
   `onglets`, `etapes`, `encadre`, `separateur`, `texte-media`, `image-annotee`,
-  `avant-apres`, `question-ouverte` and `jeu-de-role`: do not report them as errors.
+  `avant-apres`, `question-ouverte`, `jeu-de-role`, `scénario`, `estimer`, `trier`,
+  `categories`, `repérer`, `erreurs`, `comparatif`, `comparaison` and `autoevaluation`:
+  do not report them as errors.
 - No block is empty: cards, timelines, figures and checklists have `-` lines; accordions,
   tabs and steps have `##` or `###` headings; before/after has both images.
+- Activities are complete: a scenario has `##` situations, each choice `- text -> title`
+  names an existing situation, and at least one situation ends with `(end N)`; an
+  estimation has its `answer:`; a sort has at least two `##` categories with `-` cards; a
+  spot-the-errors block has an image and `- x,y,radius | name` zones; a comparison table
+  has a header row and at least one row; a self-assessment has `-` criteria.
 - Every question has its answer: at least two options and one `[x]` for a choice question,
   a `=` line for true/false, short and numeric answers, at least two pairs for matching or
   two lines for ordering, a `[[…]]` gap for gap texts. Surveys and free-text questions
@@ -171,6 +178,25 @@ Description.
 - 45 % | Share of the reference value
 :::
 
+::: stats featured
+- 87 % | The first figure is shown large (also: “banner”, “ranking”)
+- 12 | The others underneath
+:::
+
+::: stats trend 2022 → 2026
+- 118 | End value | 42
+- 9 % | Third column = starting value (add “decrease” when going down is good) | 14
+:::
+
+::: stats icons
+- 7 | out of 10 icons; third column = number of icons | 10
+- 30 % | As a percentage: 3 icons out of 10
+:::
+
+::: stats commented
+- 3 s | Label | Short explanation | Source
+:::
+
 ::: checklist Key points
 - [ ] First point to check
 - [ ] Second point
@@ -203,6 +229,16 @@ Text shown next to the media: paragraphs, **bold**, `- …` lists.
 (Image, video or sound depending on the URL; `left` or `right` = position of
 the media; `1/3`, `1/2` or `2/3` = width of the media. Default: left, 1/2.)
 
+::: page-integree https://view.genially.com/…
+title: Page title, read by screen readers
+caption: Caption under the page (optional)
+Instructions shown above the page (optional).
+:::
+(Share link or `<iframe>` code from an accepted site: Genially, Canva, Google Slides,
+Docs and Forms, Microsoft Forms, PowerPoint, Padlet, Wooclap, LearningApps, H5P, Miro,
+Prezi, Sketchfab, ThingLink. After the link, `16/9`, `4/3`, `portrait` or a height such
+as `700px` sets the format. Only with a link given by the author.)
+
 ::: avant-apres
 avant: https://…/before.jpg
 apres: https://…/after.jpg
@@ -213,6 +249,77 @@ libelle apres: After
 ::: image-annotee https://…/diagram.png
 - 30,40 | Point 1 | Explanation (x,y in % of the width and height)
 - 70,60 | Point 2 | Explanation
+:::
+```
+
+## Interactive activities
+
+They count in the module score (1 point by default, `points: 3` to change it),
+except the comparison table and the self-assessment, which are not marked.
+
+- `::: scenario`: each `## Title` is a situation; a choice is written
+  `- Choice text -> Title of the next situation | optional feedback`.
+  An ending is written `## Title (end 100)`: the number is the mark of that ending in %.
+- `::: estimation`: the learner sets a slider. `tolerance` = accepted gap.
+- `::: tri`: each `## Category` followed by its cards as `- …` (at least 2 categories).
+- `::: reperer`: only with an image supplied by the author; zones `- x,y,radius | name | explanation`
+  in % of the width and height.
+- `::: tableau`: Markdown table; `*` after a column title highlights it;
+  `Yes`/`No` (`Oui`/`Non`) become icons; `text (( detail ))` adds a detail on click.
+- `::: positionnement`: criteria rated 1 to 5; `- criterion | advice` (advice shown
+  when the rating is at or below the `threshold`). `compare: yes` on a second, identical
+  self-assessment at the end of the module shows the progress.
+
+```
+::: scenario
+## An unhappy customer
+A customer calls: their order is a week late.
+- I rephrase their problem -> The customer calms down | They feel heard.
+- I say it is not my fault -> The customer hangs up
+## The customer calms down (end 100)
+They accept your follow-up offer.
+## The customer hangs up (end 0)
+The conversation turned sour.
+:::
+
+::: estimation What share of incidents start with a human error?
+answer: 70
+min: 0
+max: 100
+unit: %
+tolerance: 5
+explanation: A short explanation after the answer.
+:::
+
+::: tri Put each piece of data in the right category.
+## Personal data
+- Email address
+## Sensitive data
+- Health data
+- Political opinion
+:::
+
+::: reperer https://…/desk.jpg | Find the 2 hazards. | A desk with a screen
+- 30,80,6 | Cable on the floor | Trip hazard.
+- 56,30,8 | Screen too high | The top of the screen sits at eye level.
+:::
+
+::: tableau Comparing contracts
+| | Fixed-term | Permanent* | Temp |
+|---|---|---|---|
+| Duration | Limited | Unlimited (( No end date. )) | Assignment |
+| End bonus | Yes | No | Yes |
+:::
+
+::: positionnement Where are you today?
+- Finding out the need |
+- Making the case | Go back over module 2.
+low: Beginner
+high: Expert
+threshold: 2
+weak: Follow the modules in order.
+medium: Focus on your weak points.
+strong: Very good level.
 :::
 ```
 
